@@ -9,8 +9,8 @@ Run backend and frontend build commands via `docker compose` (tests require Post
 ### Backend
 
 ```bash
-# Start services (PostgreSQL + sandbox server on :8000)
-docker compose up
+# Run sandbox server on :8000 (starts PostgreSQL via depends_on)
+docker compose run --rm --service-ports test uv run python manage.py runserver 0.0.0.0:8000
 
 # Full tox test matrix (see server/tox.ini for environments)
 docker compose run --rm test uv run tox
@@ -51,7 +51,7 @@ make translations  # update .po/.mo files (client + server)
 
 ### API (`server/oscarbundles/api/`)
 
-All API responses and `/api/bundles/i18n.js` are cached for 15 minutes by default (clear cache when testing changes):
+`/api/bundles/i18n.js` is cached for 15 minutes (`cache_page` in `api/apps.py`; clear cache when testing translation changes). Endpoints:
 
 - `/api/bundlegrouptypes/`
 - `/api/bundlegroups/`
