@@ -12,7 +12,7 @@ dependencies = [
     "Django (>=5.2)",
     "django-oscar (>=4.2.1,<4.3)",
     "django-oscar-api (==3.3.0)",
-    "phonenumbers (>=9.0.45,<10)",
+    "phonenumbers (>=9.0.46,<10)",
     "django-stubs-ext (>=6.0.4)",
 ]
 requires-python = ">=3.13"
@@ -31,7 +31,7 @@ dev = [
     "ruff (>=0.17.8)",
     "ipdb (==0.13.13)",
     "psycopg2-binary (==2.9.13)",
-    "sorl-thumbnail (==13.5.0)",
+    "sorl-thumbnail (==13.5.1)",
     "tox (==4.71.1)",
     "unittest-xml-reporting (==4.0.0)",
     "mypy (==2.5.0)",
